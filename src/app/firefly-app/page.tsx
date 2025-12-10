@@ -10,7 +10,14 @@ import {
 } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import Discover from './sections/Discover';
+import Chat from './sections/Chat';
+import ChatMedia from './sections/ChatMedia';
+import Album from './sections/Albums';
+import Calling from './sections/Calling';
+import Blocking from './sections/Blocking';
+import Lenis from 'lenis';
 
 const MotionedImage = motion(Image);
 const MotionedLink = motion(Link);
@@ -41,6 +48,16 @@ export default function Page() {
   const inView = useInView(footerRef, { once: false, amount: 0.99 });
 
   const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    const lenis = new Lenis();
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    return () => lenis.destroy();
+  }, []);
 
   const fireflyFrame1Y = useTransform(scrollYProgress, [0, 0.5], [0, -100]);
   const fireflyFrame2Y = useTransform(scrollYProgress, [0, 0.5], [0, 150]);
@@ -111,8 +128,8 @@ export default function Page() {
             </div>
 
             <p className="max-w-[90%] md:max-w-[70%] text-sm md:text-base text-center lg:text-left">
-              Firefly is a safe and fun gay dating app for LGBTQ singles. Chat,
-              meet friends, find love, and connect worldwide.
+              Firefly is a safe and fun inclusive dating app for LGBTQ singles.
+              Chat, meet friends, find love, and connect worldwide.
             </p>
 
             <motion.a
@@ -186,6 +203,13 @@ export default function Page() {
           </motion.div>
         </div>
       </div>
+
+      <Discover />
+      <Chat />
+      <Album />
+      <ChatMedia />
+      <Calling />
+      <Blocking />
 
       {/* Background section */}
       <div className="relative w-full overflow-hidden h-dvh">
