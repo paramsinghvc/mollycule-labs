@@ -1,5 +1,5 @@
 # 1. Use official Node.js LTS image
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
 # 2. Set working directory
 WORKDIR /app
@@ -13,7 +13,7 @@ COPY . .
 RUN yarn build
 
 # 5. Use a smaller image for production
-FROM node:18-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
